@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tickets & Payment — Oxxxymiron in LA | bomond</title>
+<style>
+/* БАЗОВЫЕ СТИЛИ - ЧЕРНО-БЕЛАЯ ТЕМА */
+:root {
+  --black: #000000;
+  --dark-gray: #333333;
+  --gray: #666666;
+  --light-gray: #999999;
+  --lighter-gray: #CCCCCC;
+  --lightest-gray: #EEEEEE;
+  --white: #FFFFFF;
+  --sold-out: #888888;
+  --green: #10B981;
+  --red: #EF4444;
+  --blue: #3B82F6;
+  --yellow: #F59E0B;
+  --purple: #8B5CF6;
+  --indigo: #4F46E5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ШАПКА */
+header {
+  background: var(--white);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--lighter-gray);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-bomond {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--black);
+  letter-spacing: -0.5px;
+}
+
+.logo-subtitle {
+  font-size: 9px;
+  color: var(--gray);
+  margin-top: -3px;
+  letter-spacing: 0.5px;
+  font-weight: normal;
+}
+
+/* ШАПКА МОБИЛЬНАЯ */
+.mobile-header {
+  display: none;
+  padding: 12px 16px;
+  background: var(--white);
+  border-bottom: 1px solid var(--lighter-gray);
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* EMAIL УВЕДОМЛЕНИЕ - НОВЫЙ СТИЛЬ */
+.email-notice {
+  background: linear-gradient(135deg, var(--green) 0%, #059669 100%);
+  color: var(--white);
+  padding: 20px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  animation: pulse 2s infinite;
+  border: 3px solid #059669;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+  }
+}
+
+.email-notice svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* КОНТЕЙНЕР */
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* СЕТКА ДЛЯ ДВУХ КОЛОНОК */
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* СЕКЦИИ */
+.section {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--lighter-gray);
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.section h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: var(--black);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lighter-gray);
+  font-weight: 700;
+}
+
+/* КАРТОЧКА СОБЫТИЯ */
+.event-card {
+  background: var(--white);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid var(--lighter-gray);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.event-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.event-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.event-info h1 {
+  margin-top: 0;
+  font-size: 20px;
+  color: var(--black);
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.event-info p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--dark-gray);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--dark-gray);
+}
+
+.venue {
+  background: var(--lightest-gray);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid var(--gray);
+  margin: 16px 0;
+}
+
+.venue-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.venue-info:last-child {
+  margin-bottom: 0;
+}
+
+.venue-text {
+  font-size: 14px;
+  color: var(--dark-gray);
+  line-height: 1.4;
+}
+
+.price-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+/* СЕКЦИЯ КАРТЫ */
+.map-section {
+  margin: 24px 0;
+}
+
+.map-container {
+  background: var(--lightest-gray);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 1px solid var(--lighter-gray);
+}
+
+.hall-map {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ТАБЛИЦА БИЛЕТОВ */
+.tickets-table {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.tickets-table__row {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--lighter-gray);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tickets-table__row:last-child {
+  border-bottom: none;
+}
+
+.tickets-table__row.sold-out {
+  opacity: 0.7;
+  background-color: var(--lightest-gray);
+  border-radius: 8px;
+  margin: 4px 0;
+  padding: 16px;
+}
+
+.ticket-type {
+  flex: 1;
+  font-weight: 700;
+  color: var(--black);
+  font-size: 16px;
+  min-width: 200px;
+}
+
+.ticket-desc {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 4px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.price {
+  width: 100px;
+  font-weight: bold;
+  color: var(--black);
+  font-size: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ticket-quantity {
+  width: 120px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.buy-btn {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 140px;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.buy-btn:hover:not(:disabled) {
+  background: var(--dark-gray);
+  transform: translateY(-1px);
+}
+
+.buy-btn:disabled {
+  background-color: var(--sold-out);
+  color: var(--white);
+  cursor: not-allowed;
+}
+
+.buy-btn.selected {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* КОРЗИНА - ПРАВАЯ КОЛОНКА */
+.cart-section {
+  position: sticky;
+  top: 80px;
+}
+
+.cart-summary {
+  background: var(--lightest-gray);
+  border-radius: 12px;
+  border: 1px solid var(--lighter-gray);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.cart-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 16px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart-items {
+  padding: 20px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lighter-gray);
+  gap: 12px;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.cart-item-details {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.3;
+}
+
+.cart-item-price {
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gray);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.cart-total {
+  padding: 20px;
+  background: var(--white);
+  border-top: 2px solid var(--lighter-gray);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.total-label {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.total-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.pay-btn {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+}
+
+.pay-btn:hover:not(:disabled) {
+  background: var(--dark-gray);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.pay-btn:disabled {
+  background: var(--light-gray);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ФОРМА ОПЛАТЫ */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dark-gray);
+}
+
+.form-group input {
+  padding: 14px;
+  border: 2px solid var(--lighter-gray);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: var(--white);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+
+.form-group small {
+  color: var(--gray);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* МОДАЛЬНОЕ ОКНО ОПЛАТЫ */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  position: relative;
+  text-align: center;
+  animation: modalAppear 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--gray);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--black);
+  background: var(--lightest-gray);
+}
+
+.modal h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--black);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.modal-message {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  font-size: 16px;
+  color: var(--dark-gray);
+}
+
+.modal-amount {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--black);
+  margin: 20px 0;
+}
+
+.loader {
+  border: 4px solid var(--lightest-gray);
+  border-top: 4px solid var(--black);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ФУТЕР */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;
+  color: var(--gray);
+  font-size: 14px;
+  border-top: 1px solid var(--lighter-gray);
+  background: var(--lightest-gray);
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+footer a {
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  color: var(--dark-gray);
+}
+
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+/* ============================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   ============================ */
+
+/* ПЛАНШЕТЫ (768px - 1024px) */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .cart-section {
+    position: static;
+  }
+  
+  .event-image {
+    height: 300px;
+  }
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА (до 768px) */
+@media (max-width: 768px) {
+  /* ШАПКА */
+  header {
+    padding: 10px 16px;
+  }
+  
+  .mobile-header {
+    display: block;
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+  
+  .logo-bomond {
+    font-size: 20px;
+  }
+  
+  /* EMAIL УВЕДОМЛЕНИЕ - МОБИЛЬНАЯ ВЕРСИЯ */
+  .email-notice {
+    font-size: 16px;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+  }
+  
+  .email-notice svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+  }
+  
+  /* КОНТЕЙНЕР */
+  .container {
+    padding: 0 12px;
+    margin: 12px auto;
+  }
+  
+  .section {
+    padding: 16px;
+    border-radius: 10px;
+  }
+  
+  .section h2 {
+    font-size: 18px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  
+  /* КАРТОЧКА СОБЫТИЯ */
+  .event-card {
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .event-info {
+    padding: 16px;
+  }
+  
+  .event-info h1 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  
+  .event-image {
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .price-tag {
+    padding: 8px 16px;
+    font-size: 15px;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* СЕКЦИЯ КАРТЫ */
+  .map-section {
+    margin: 20px 0;
+  }
+  
+  .map-container {
+    padding: 12px;
+  }
+  
+  .hall-map {
+    width: 100%;
+    height: auto;
+  }
+  
+  /* ТАБЛИЦА БИЛЕТОВ - МОБИЛЬНАЯ ВЕРСИЯ */
+  .tickets-table {
+    margin-top: 0;
+  }
+  
+  .tickets-table__row {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 12px;
+    border-radius: 8px;
+    margin: 8px 0;
+    background: var(--lightest-gray);
+    border: 1px solid var(--lighter-gray);
+    display: flex !important;
+  }
+  
+  .tickets-table__row.sold-out {
+    background: rgba(136, 136, 136, 0.1);
+  }
+  
+  .ticket-type {
+    min-width: auto;
+    order: 1;
+    font-size: 16px;
+  }
+  
+  .ticket-desc {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  
+  .price {
+    width: auto;
+    text-align: left;
+    order: 2;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--black);
+    padding: 6px 0;
+  }
+  
+  .ticket-quantity {
+    width: auto;
+    justify-content: flex-start;
+    order: 3;
+    padding: 6px 0;
+  }
+  
+  .ticket-quantity > div {
+    font-size: 14px;
+    padding: 6px 12px;
+    background: var(--white);
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  
+  .buy-btn {
+    width: 100%;
+    order: 4;
+    padding: 14px;
+    font-size: 15px;
+    margin-top: 8px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  
+  .buy-btn.selected {
+    background: var(--green);
+    color: var(--white);
+  }
+  
+  .buy-btn:disabled {
+    background: var(--sold-out);
+    cursor: not-allowed;
+  }
+  
+  /* КОРЗИНА */
+  .cart-header {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+  
+  .cart-items {
+    padding: 16px;
+    max-height: 200px;
+  }
+  
+  .cart-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .cart-item-price {
+    text-align: right;
+    font-size: 18px;
+  }
+  
+  .total-price {
+    font-size: 22px;
+  }
+  
+  .pay-btn {
+    padding: 18px;
+    font-size: 17px;
+    min-height: 50px;
+  }
+  
+  /* ФОРМА */
+  .form-group input {
+    padding: 16px;
+    font-size: 16px;
+  }
+  
+  /* МОДАЛЬНОЕ ОКНО */
+  .modal-content {
+    padding: 24px 20px;
+    margin: 0 12px;
+  }
+  
+  .modal h3 {
+    font-size: 20px;
+  }
+  
+  .modal-message {
+    font-size: 15px;
+  }
+  
+  .modal-amount {
+    font-size: 28px;
+  }
+  
+  /* ФУТЕР */
+  footer {
+    padding: 24px 16px;
+    margin-top: 32px;
+  }
+  
+  .footer-contact {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}
+
+/* МАЛЕНЬКИЕ МОБИЛЬНЫЕ УСТРОЙСТВА (до 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 8px 12px;
+  }
+  
+  .mobile-header {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+  
+  .logo-bomond {
+    font-size: 18px;
+  }
+  
+  /* EMAIL УВЕДОМЛЕНИЕ - МАЛЕНЬКИЕ ЭКРАНЫ */
+  .email-notice {
+    font-size: 14px;
+    padding: 16px 12px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  
+  .email-notice svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .container {
+    padding: 0 8px;
+  }
+  
+  .event-info h1 {
+    font-size: 17px;
+  }
+  
+  .event-image {
+    height: 220px;
+  }
+  
+  .section {
+    padding: 14px;
+  }
+  
+  .section h2 {
+    font-size: 17px;
+  }
+  
+  .map-container {
+    padding: 8px;
+  }
+  
+  .tickets-table__row {
+    padding: 14px;
+    margin: 6px 0;
+  }
+  
+  .ticket-type {
+    font-size: 15px;
+  }
+  
+  .price {
+    font-size: 17px;
+  }
+  
+  .buy-btn {
+    padding: 12px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  
+  .cart-header {
+    font-size: 15px;
+    padding: 12px 16px;
+  }
+  
+  .total-price {
+    font-size: 20px;
+  }
+  
+  .pay-btn {
+    padding: 16px;
+    font-size: 16px;
+    min-height: 50px;
+  }
+  
+  .modal-content {
+    padding: 20px 16px;
+  }
+  
+  .modal h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  
+  .modal-message {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .modal-amount {
+    font-size: 24px;
+    margin: 16px 0;
+  }
+  
+  .loader {
+    width: 50px;
+    height: 50px;
+  }
+  
+  footer {
+    padding: 20px 12px;
+    font-size: 13px;
+  }
+  
+  .footer-logo {
+    font-size: 20px;
+  }
+}
+
+/* ДОСТУПНОСТЬ: фокус для клавиатуры */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ПОДДЕРЖКА СЕНСОРНЫХ ЭКРАНОВ */
+@media (pointer: coarse) {
+  .buy-btn,
+  .pay-btn {
+    min-height: 48px;
+  }
+}
+
+/* ВАЖНОЕ ИСПРАВЛЕНИЕ ДЛЯ ОТОБРАЖЕНИЯ НА ТЕЛЕФОНЕ */
+@media (max-width: 768px) {
+  .grid {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  
+  .tickets-table {
+    display: block !important;
+    width: 100% !important;
+  }
+  
+  #ticketsTable {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .buy-btn.selected {
+    background: var(--green) !important;
+    color: white !important;
+    font-weight: bold !important;
+  }
+}
+
+/* Дополнительные исправления для очень маленьких экранов */
+@media (max-width: 360px) {
+  .email-notice {
+    font-size: 13px;
+    padding: 14px 10px;
+  }
+  
+  .tickets-table__row {
+    padding: 12px !important;
+    margin: 4px 0 !important;
+  }
+  
+  .ticket-type {
+    font-size: 14px !important;
+  }
+  
+  .price {
+    font-size: 16px !important;
+  }
+  
+  .buy-btn {
+    font-size: 13px !important;
+    padding: 10px !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- МОБИЛЬНАЯ ШАПКА -->
+<div class="mobile-header">
+  SELECT TICKET
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
+<div class="modal" id="paymentModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal">&times;</button>
+    <h3 id="modalTitle">Processing Payment</h3>
+    <div class="loader" id="paymentLoader"></div>
+    <div class="modal-message" id="modalMessage">
+      Redirecting to secure payment gateway...
+    </div>
+    <div class="modal-amount" id="modalAmount">$0.00</div>
+    <p style="color: var(--gray); font-size: 14px;">
+      You will be redirected to <strong>card2crypto.org</strong> to complete your payment
+    </p>
+    <div id="paymentInfo" style="margin-top: 20px; font-size: 14px; color: var(--gray); display: none;">
+      <p><strong>Ticket:</strong> <span id="infoTicket"></span></p>
+      <p><strong>Amount:</strong> <span id="infoAmount"></span></p>
+      <p><strong>Provider:</strong> <span id="infoProvider"></span></p>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="logo-container">
+    <div>
+      <div class="logo-bomond">bomond</div>
+      <div class="logo-subtitle">TICKETS & EVENTS</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- КАРТОЧКА СОБЫТИЯ -->
+  <div class="event-card">
+    <img src="5161429149736964678.jpg" alt="Oxxxymiron – Nationality: No. New album & Best Of – Los Angeles" class="event-image" loading="lazy">
+    
+    <div class="event-info">
+      <h1>Oxxxymiron – Nationality: No. New album & Best Of – Los Angeles</h1>
+      
+      <div>
+        <p>
+          <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </svg>
+          </span>
+          <strong>Sunday, April 26th, 2026</strong>
+        </p>
+        <p>
+          <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+            </svg>
+          </span>
+          Doors 08:00 PM / Show 09:00 PM
+        </p>
+        <p>
+          <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M18.5 6C15.46 6 13 8.46 13 11.5c0 1.33.47 2.55 1.26 3.5H9.74c.79-.95 1.26-2.17 1.26-3.5C11 8.46 8.54 6 5.5 6S0 8.46 0 11.5 2.46 17 5.5 17h13c3.04 0 5.5-2.46 5.5-5.5S21.54 6 18.5 6zM5.5 9c1.38 0 2.5 1.12 2.5 2.5S6.88 14 5.5 14 3 12.88 3 11.5 4.12 9 5.5 9zm13 0c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5S16 12.88 16 11.5 17.12 9 18.5 9z"/>
+            </svg>
+          </span>
+          <strong>This event is 16+</strong>
+        </p>
+      </div>
+      
+      <div class="venue">
+        <div class="venue-info">
+          <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </span>
+          <div class="venue-text">
+            Avalon Hollywood,<br>
+            1735 N Vine St Los Angeles, CA 90028
+          </div>
+        </div>
+        <div class="venue-info">
+          <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </span>
+          <div class="venue-text">
+            n/a
+          </div>
+        </div>
+      </div>
+      
+      <!-- СЕКЦИЯ КАРТЫ ЗАЛА -->
+      <div class="map-section">
+        <div class="section">
+          <h2>Hall Map</h2>
+          <div class="map-container">
+            <img src="https://api.bomond.com/public/22/1124/56234/avalonmap.jpg" 
+                 alt="Avalon Hollywood Hall Map" 
+                 class="hall-map" 
+                 loading="lazy">
+          </div>
+        </div>
+      </div>
+      
+      <div class="price-tag">
+        $63 – $1734
+      </div>
+    </div>
+  </div>
+
+  <!-- ДВЕ КОЛОНКИ: БИЛЕТЫ И КОРЗИНА -->
+  <div class="grid">
+    <!-- ЛЕВАЯ КОЛОНКА: ВЫБОР БИЛЕТОВ -->
+    <div>
+      <div class="section">
+        <h2>Available Tickets</h2>
+        <div class="tickets-table" id="ticketsTable">
+          <!-- СТАТИЧЕСКИЕ БИЛЕТЫ -->
+          <div class="tickets-table__row" data-id="1">
+            <div class="ticket-type">
+              General Admission Pre Sale 2
+              <div class="ticket-desc">Standing only</div>
+            </div>
+            <div class="price">$63.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="1">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="2">
+            <div class="ticket-type">
+              General Admission
+              <div class="ticket-desc">Standing only</div>
+            </div>
+            <div class="price">$86.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="2">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row sold-out" data-id="3">
+            <div class="ticket-type">
+              General Admission Pre Sale 1
+              <div class="ticket-desc">Standing only</div>
+            </div>
+            <div class="price">$84.50</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--red); font-weight: bold;">Sold Out</div>
+            </div>
+            <button class="buy-btn" disabled>
+              SOLD OUT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="7">
+            <div class="ticket-type">
+              VIP Lodge 321
+              <div class="ticket-desc">VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$548.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="7">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="8">
+            <div class="ticket-type">
+              VIP Lodge 323
+              <div class="ticket-desc">VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$548.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="8">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="9">
+            <div class="ticket-type">
+              VIP Lodge 324
+              <div class="ticket-desc">VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$548.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="9">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="13">
+            <div class="ticket-type">
+              VIP Balcony 411
+              <div class="ticket-desc">VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$764.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="13">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="14">
+            <div class="ticket-type">
+              VIP Balcony 412
+              <div class="ticket-desc">VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$764.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="14">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row sold-out" data-id="6">
+            <div class="ticket-type">
+              VIP Box 221
+              <div class="ticket-desc">VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from venue.</div>
+            </div>
+            <div class="price">$867.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--red); font-weight: bold;">Sold Out</div>
+            </div>
+            <button class="buy-btn" disabled>
+              SOLD OUT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="4">
+            <div class="ticket-type">
+              VIP Main Floor Box 211
+              <div class="ticket-desc">VIP Booth, includes 12 people, must be 21+ yo. Additionally must purchase 3 bottles of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$1734.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="4">
+              SELECT
+            </button>
+          </div>
+          
+          <div class="tickets-table__row" data-id="5">
+            <div class="ticket-type">
+              VIP Main Floor Box 212
+              <div class="ticket-desc">VIP Booth, includes 12 people, must be 21+ yo. Additionally must purchase 3 bottles of liquor minimum from the venue.</div>
+            </div>
+            <div class="price">$1734.00</div>
+            <div class="ticket-quantity">
+              <div style="color: var(--green); font-weight: bold;">Available</div>
+            </div>
+            <button class="buy-btn" data-ticket="5">
+              SELECT
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: КОРЗИНА И ОПЛАТА -->
+    <div class="cart-section">
+      <!-- EMAIL УВЕДОМЛЕНИЕ - ОКОЛО КОРЗИНЫ -->
+      <div class="email-notice">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        TICKETS WILL BE SENT TO YOUR EMAIL
+      </div>
+      
+      <div class="section">
+        <h2>Selected Ticket</h2>
+        <div class="cart-summary">
+          <div class="cart-header">ORDER SUMMARY</div>
+          <div class="cart-items" id="cartItems">
+            <div class="empty-cart">No ticket selected</div>
+          </div>
+          <div class="cart-total">
+            <div class="total-row">
+              <div class="total-label">TOTAL:</div>
+              <div class="total-price" id="totalPrice">$0.00</div>
+            </div>
+            <button class="pay-btn" id="payBtn" onclick="processPayment()" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 9V5H4v4h16zM4 15h16v4H4v-4z"/>
+              </svg>
+              BUY NOW
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ФОРМА ДЛЯ EMAIL -->
+      <div class="section">
+        <h2>Contact Information</h2>
+        <div class="payment-form">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="your.email@example.com" required>
+            <small>
+              <strong>Your ticket will be sent to this email</strong>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">bomond</div>
+  <p>© 2026 bomond. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  <div class="footer-contact">
+    <span class="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+    </span>
+    Avalon Hollywood • 1735 N Vine St Los Angeles, CA 90028
+  </div>
+  <div class="footer-contact">
+    <span class="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </span>
+    Box Office: (323) 462-8900
+  </div>
+</footer>
+
+<script>
+// Данные о билетах
+const ticketsData = {
+  1: { 
+    name: "General Admission Pre Sale 2", 
+    desc: "Standing only", 
+    price: 63, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=YujopQK0jj94KoSUxz27QqBQ9Jd35iWezF4pnSvS%2B4gszMSJE4Ytz8j3S4nfq4ntnDlMaiNSDstMcKQg99fkPw%3D%3D&amount=63&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  2: { 
+    name: "General Admission", 
+    desc: "Standing only", 
+    price: 86, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=1H8QqZPQrd3UjNxmnv7rX1Y75YFk6A9BgFH6tGcrMgHlZ73zP0S%2Bqc590RFk7KJyCNvdDc1D%2FdqB8%2BzAcKX%2BXg%3D%3D&amount=86&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  3: { 
+    name: "General Admission Pre Sale 1", 
+    desc: "Standing only", 
+    price: 84.50, 
+    soldOut: true 
+  },
+  4: { 
+    name: "VIP Main Floor Box 211", 
+    desc: "VIP Booth, includes 12 people, must be 21+ yo. Additionally must purchase 3 bottles of liquor minimum from the venue.", 
+    price: 1734, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=W38o3ITwvIcx8HG5cUL6deaHxLNaXgGidXKQIBh0UO4Q40gaUGHzlJoKirTpIDOBBub9UxJZkcKaDQhzp11dVA%3D%3D&amount=1734&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  5: { 
+    name: "VIP Main Floor Box 212", 
+    desc: "VIP Booth, includes 12 people, must be 21+ yo. Additionally must purchase 3 bottles of liquor minimum from the venue.", 
+    price: 1734, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=W38o3ITwvIcx8HG5cUL6deaHxLNaXgGidXKQIBh0UO4Q40gaUGHzlJoKirTpIDOBBub9UxJZkcKaDQhzp11dVA%3D%3D&amount=1734&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  6: { 
+    name: "VIP Box 221", 
+    desc: "VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from venue.", 
+    price: 867, 
+    soldOut: true 
+  },
+  7: { 
+    name: "VIP Lodge 321", 
+    desc: "VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.", 
+    price: 548, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=%2FsbReTSE7AfbDvJk3OZDKN%2FSGVtnIgoVt6hirV1dThlAdaMslbZhH3xi3V%2BsdAf0R%2FXChnK761UZG4nKDszxzQ%3D%3D&amount=548&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  8: { 
+    name: "VIP Lodge 323", 
+    desc: "VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.", 
+    price: 548, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=%2FsbReTSE7AfbDvJk3OZDKN%2FSGVtnIgoVt6hirV1dThlAdaMslbZhH3xi3V%2BsdAf0R%2FXChnK761UZG4nKDszxzQ%3D%3D&amount=548&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  9: { 
+    name: "VIP Lodge 324", 
+    desc: "VIP Lodge, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.", 
+    price: 548, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=%2FsbReTSE7AfbDvJk3OZDKN%2FSGVtnIgoVt6hirV1dThlAdaMslbZhH3xi3V%2BsdAf0R%2FXChnK761UZG4nKDszxzQ%3D%3D&amount=548&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  13: { 
+    name: "VIP Balcony 411", 
+    desc: "VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.", 
+    price: 764, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=Ao7MYAkMiYRN4zKmIeBlLCtyY07xv24T60Udl5ziXkWTaQYyAJ7Z%2B4rqGrYOjVVx0umSn1xkOWiQq8sE68Ve3g%3D%3D&amount=764&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  },
+  14: { 
+    name: "VIP Balcony 412", 
+    desc: "VIP Balcony, includes 6 people, must be 21+ yo. Additionally must purchase 1 bottle of liquor minimum from the venue.", 
+    price: 764, 
+    paymentUrl: "https://pay.card2crypto.org/pay.php?address=Ao7MYAkMiYRN4zKmIeBlLCtyY07xv24T60Udl5ziXkWTaQYyAJ7Z%2B4rqGrYOjVVx0umSn1xkOWiQq8sE68Ve3g%3D%3D&amount=764&provider=hosted&email=martinwelch1997%40radioafrs.com&currency=USD" 
+  }
+};
+
+// выбранный билет
+let selectedTicketId = null;
+let selectedTicketData = null;
+
+// навешиваем клики на все кнопки
+document.querySelectorAll('.buy-btn[data-ticket]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ticketId = parseInt(btn.dataset.ticket);
+    selectTicket(ticketId);
+  });
+});
+
+function selectTicket(ticketId) {
+  const ticket = ticketsData[ticketId];
+  if (!ticket || ticket.soldOut) return;
+
+  // сброс кнопок
+  document.querySelectorAll('.buy-btn[data-ticket]').forEach(btn => {
+    btn.classList.remove('selected');
+    btn.textContent = 'SELECT';
+  });
+
+  // активная кнопка
+  const activeBtn = document.querySelector(`.buy-btn[data-ticket="${ticketId}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('selected');
+    activeBtn.textContent = 'SELECTED ✓';
+  }
+
+  selectedTicketId = ticketId;
+  selectedTicketData = ticket;
+
+  updateCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cartItems');
+  const totalPrice = document.getElementById('totalPrice');
+  const payBtn = document.getElementById('payBtn');
+
+  if (!selectedTicketData) return;
+
+  cartItems.innerHTML = `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${selectedTicketData.name}</div>
+        <div class="cart-item-details">${selectedTicketData.desc}</div>
+      </div>
+      <div class="cart-item-price">$${selectedTicketData.price.toFixed(2)}</div>
+    </div>
+  `;
+
+  totalPrice.textContent = `$${selectedTicketData.price.toFixed(2)}`;
+  payBtn.disabled = false;
+}
+
+// Проверка на мобильное устройство
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
+// Проверка email
+function checkEmail() {
+  const payBtn = document.getElementById('payBtn');
+  if (!payBtn) return;
+  
+  if (!selectedTicketData) {
+    payBtn.disabled = true;
+    return;
+  }
+  
+  const emailInput = document.getElementById('email');
+  if (!emailInput) {
+    payBtn.disabled = true;
+    return;
+  }
+  
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const isValidEmail = emailRegex.test(email);
+  
+  payBtn.disabled = !isValidEmail;
+}
+
+// Процесс оплаты
+function processPayment() {
+  if (!selectedTicketData) {
+    alert('Please select a ticket first');
+    return;
+  }
+  
+  const emailInput = document.getElementById('email');
+  const email = emailInput ? emailInput.value.trim() : '';
+  
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert('Please enter a valid email address');
+    if (emailInput) emailInput.focus();
+    return;
+  }
+  
+  if (!selectedTicketData.paymentUrl) {
+    alert('Payment URL not available for this ticket');
+    return;
+  }
+  
+  showPaymentModal(email);
+}
+
+// Показать модальное окно оплаты
+function showPaymentModal(email) {
+  const modal = document.getElementById('paymentModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMessage = document.getElementById('modalMessage');
+  const modalAmount = document.getElementById('modalAmount');
+  const infoTicket = document.getElementById('infoTicket');
+  const infoAmount = document.getElementById('infoAmount');
+  const infoProvider = document.getElementById('infoProvider');
+  const paymentInfo = document.getElementById('paymentInfo');
+  
+  if (!modal) return;
+  
+  if (modalTitle) modalTitle.textContent = 'Processing Payment';
+  if (modalMessage) modalMessage.textContent = 'Redirecting to secure payment gateway...';
+  if (modalAmount) modalAmount.textContent = `$${selectedTicketData.price.toFixed(2)}`;
+  if (infoTicket) infoTicket.textContent = selectedTicketData.name;
+  if (infoAmount) infoAmount.textContent = `$${selectedTicketData.price.toFixed(2)}`;
+  if (infoProvider) infoProvider.textContent = 'Card2Crypto';
+  if (paymentInfo) paymentInfo.style.display = 'block';
+  
+  modal.classList.add('active');
+  
+  const encodedEmail = encodeURIComponent(email);
+  let paymentUrl = selectedTicketData.paymentUrl;
+  
+  if (!paymentUrl.includes('email=')) {
+    paymentUrl += `&email=${encodedEmail}`;
+  }
+  
+  console.log('Payment URL:', paymentUrl);
+  
+  setTimeout(() => {
+    window.location.href = paymentUrl;
+  }, 2000);
+}
+
+// Закрыть модальное окно
+function closeModal() {
+  const modal = document.getElementById('paymentModal');
+  if (modal) {
+    modal.classList.remove('active');
+  }
+}
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Страница загружена');
+  
+  const closeModalBtn = document.getElementById('closeModal');
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', closeModal);
+  }
+  
+  const modal = document.getElementById('paymentModal');
+  if (modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  }
+  
+  const savedTicketId = localStorage.getItem('selectedTicket');
+  if (savedTicketId && ticketsData[savedTicketId]) {
+    selectTicket(parseInt(savedTicketId));
+  }
+  
+  const emailInput = document.getElementById('email');
+  if (emailInput) {
+    emailInput.addEventListener('input', checkEmail);
+  }
+  
+  checkEmail();
+});
+
+window.addEventListener('resize', function() {
+  checkEmail();
+});
+</script>
+</body>
+</html>
